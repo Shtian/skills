@@ -1,9 +1,9 @@
 ---
-name: review-loop
-description: Review a change with a model from another provider, fix what it finds, and repeat until it approves. Use when the user asks for a code review and to fix the feedback, names a reviewer model, or says "review loop".
+name: second-opinion
+description: Review a change with a model from another provider, fix what it finds, and repeat until it approves. Use when the user asks for a code review and to fix the feedback, names a reviewer model, or says "second opinion".
 ---
 
-# Review Loop
+# Second Opinion
 
 `code-review` defines the review: two axes, Standards and Spec, each in its own reviewer. This skill runs that review on a **second opinion** (a model from another provider), settles the findings, and loops.
 

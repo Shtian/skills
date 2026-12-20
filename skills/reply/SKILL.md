@@ -1,9 +1,9 @@
 ---
-name: reply-to-reporter
+name: reply
 description: Draft a plain-language reply to someone who reported a bug or asked for a feature. Use when the user wants to answer a GitHub issue, store comment, forum post or message from a user of their product.
 ---
 
-# Reply to Reporter
+# Reply
 
 The reader uses the product and may not be technical. Write in their language and register.
 

@@ -1,21 +1,21 @@
 ---
-name: full-send
-description: Take a change or GitHub issue all the way to merged or pushed, unattended. Use when the user says "full send".
+name: land
+description: Take a change or GitHub issue all the way to merged or pushed, unattended. Use when the user says "land", alone or with issue numbers ("land #123").
 ---
 
-# Full Send
+# Land
 
-Take the work from where it stands to **shipped**: merged into the default branch, or pushed to it in a repo without PRs. "Full send" grants these permissions for this task's branch:
+Take the work from where it stands to **landed**: merged into the default branch, or pushed to it in a repo without PRs. "Land" grants these permissions for this task's branch:
 
 - commit, push, rebase and `--force-with-lease` against the pre-rebase head SHA;
 - run any proof the change needs (tests, app, browser, simulator) without asking first;
 - merge once the merge gate passes, or push to the default branch in a trunk repo.
 
-`full-stop` runs these same steps with merging taken away. When a step below says "merge", read its stop rule instead.
+`taxi` runs these same steps and holds short of merging.
 
 ## 1. Start
 
-The work is either an issue the user named (`full send #123`, several numbers for one PR) or the change in the current thread.
+The work is either an issue the user named (`land #123`, several numbers for one PR) or the change in the current thread.
 
 **From an issue:** read it with its comments. The latest **Agent Brief** comment is the contract; the body and discussion are context. Assign it to yourself (`gh issue edit <n> --add-assignee @me`). In T3 Code, rename the thread `#<n> <few-word title>` with `t3_thread_update`. Run `git fetch origin` and branch `<n>-<short-slug>` from `origin/<default>`. A fresh worktree branch with no commits or changes of its own can be moved there with `git reset --hard origin/<default>` instead.
 
@@ -33,9 +33,9 @@ Done when the checks are green and you hold proof for every behaviour in the dif
 
 ## 3. Review
 
-Run the `review-loop` skill on the diff from `origin/<default>`, with the issue or the user's request as the spec.
+Run the `second-opinion` skill on the diff from `origin/<default>`, with the issue or the user's request as the spec.
 
-Done when `review-loop` reports approved, or you've asked the user about its stuck findings.
+Done when `second-opinion` reports approved, or you've asked the user about its stuck findings.
 
 ## 4. Release note
 
@@ -45,7 +45,7 @@ If the repo records releases (`.bumpy/`, `.changeset/`) and the diff touches shi
 
 Pick the **ship mode** from the repo: its docs first, then its history. Merged PRs into the default branch (`gh pr list --state merged --limit 5`) mean **PR mode**. Commits pushed straight to the default branch with no PRs mean **trunk mode**.
 
-**PR mode:** fetch, rebase onto `origin/<default>`, re-run the checks, push, and open the PR with `file-pr` (`Closes #<n>` first when working from an issue).
+**PR mode:** fetch, rebase onto `origin/<default>`, re-run the checks, push, and open the PR with `open-pr` (`Closes #<n>` first when working from an issue).
 
 **Trunk mode:** fetch, rebase onto `origin/<default>`, re-run the checks, and push with `git push origin HEAD:<default>`.
 
@@ -70,7 +70,7 @@ Merge with a method the repo allows (`gh repo view --json mergeCommitAllowed,squ
 
 A **release PR** (bumpy's "Versioned release", changesets' "Version Packages") follows the same gate and merges as soon as it's green.
 
-Trunk mode has no merge: shipped means the CI run on your pushed SHA is green.
+Trunk mode has no merge: landed means the CI run on your pushed SHA is green.
 
 ## 8. Confirm and report
 

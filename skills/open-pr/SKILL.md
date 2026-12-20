@@ -1,9 +1,9 @@
 ---
-name: file-pr
+name: open-pr
 description: Open a pull request whose body leads with the problem and tells the user how to test it. Use when asked to make, open or create a PR.
 ---
 
-# File PR
+# Open PR
 
 ## 1. Check the branch
 

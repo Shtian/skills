@@ -1,6 +1,6 @@
 ---
 name: land
-description: Take a change or GitHub issue all the way to merged or pushed, unattended. Use when the user says "land", alone or with issue numbers ("land #123").
+description: Take a change or GitHub issue all the way to merged or pushed, unattended. Use when the user says "land", alone, with issue numbers ("land #123") or "land next".
 ---
 
 # Land
@@ -15,7 +15,7 @@ Take the work from where it stands to **landed**: merged into the default branch
 
 ## 1. Start
 
-The work is either an issue the user named (`land #123`, several numbers for one PR) or the change in the current thread.
+The work is an issue the user named (`land #123`, several numbers for one PR), the change in the current thread, or, for `land next`, the oldest open issue labelled ready for agents (the label string is in `docs/agents/triage-labels.md`) that is unassigned, not blocked by an open issue, and not already in an open PR.
 
 **From an issue:** read it with its comments. The latest **Agent Brief** comment is the contract; the body and discussion are context. Assign it to yourself (`gh issue edit <n> --add-assignee @me`). In T3 Code, rename the thread `#<n> <few-word title>` with `t3_thread_update`. Run `git fetch origin` and branch `<n>-<short-slug>` from `origin/<default>`. A fresh worktree branch with no commits or changes of its own can be moved there with `git reset --hard origin/<default>` instead.
 
@@ -25,17 +25,17 @@ Done when you're on a task branch that contains `origin/<default>` and you can s
 
 ## 2. Build and prove
 
-Make the smallest change that meets the goal. Where the repo has tests, write them test-first at the seams the repo already tests (`tdd`).
+Make the smallest change that meets the goal. Where the repo has tests, build test-first with `tdd`. You agree its seams on the user's behalf: the seams the Agent Brief names, otherwise the public interfaces the repo already tests in this area. List them in the report. Run single test files as you go and the full checks at the end.
 
 Prove every change directly: the repo's checks, a before/after repro, or running the app for UI and runtime work. Find the check command where the repo keeps it: `CLAUDE.md`/`AGENTS.md`, `package.json` scripts, the CI workflows, T3 Code's project scripts. For UI changes, regenerate screenshots if the repo has a tool for it. Keep a permanent test only when it guards a regression the user would notice; assert values and behaviour, never copy text.
 
-Done when the checks are green and you hold proof for every behaviour in the diff.
+Done when the checks are green, you hold proof for every behaviour in the diff, and the work is committed.
 
 ## 3. Review
 
 Run the `second-opinion` skill on the diff from `origin/<default>`, with the issue or the user's request as the spec.
 
-Done when `second-opinion` reports approved, or you've asked the user about its stuck findings.
+Done when `second-opinion` reports approved (or you've asked the user about its stuck findings), every acceptance criterion in the Agent Brief is met or explained, the checks are green, and the fixes are committed.
 
 ## 4. Release note
 
